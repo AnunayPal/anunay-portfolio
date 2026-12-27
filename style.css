@@ -1,0 +1,270 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #111111;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 1px solid #333333;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 100px 8%;
+    min-height: 450px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 90px);
+    color: #D6FF62;
+    margin: 15px 0;
+}
+
+.hero h2 {
+    font-size: 28px;
+}
+
+.hero p {
+    line-height: 1.7;
+    color: #cccccc;
+}
+
+button {
+    background: #D6FF62;
+    color: #111111;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.about,
+.projects,
+.contact {
+    padding: 65px 8%;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    border: 1px solid #444444;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.project-card p {
+    color: #cccccc;
+    line-height: 1.6;
+}
+/* SKILLS SECTION */
+
+.skills {
+    padding: 65px 8%;
+    width: 100%;
+}
+
+.skills h2 {
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+/* MAIN LAYOUT */
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+/* LEFT CATEGORY LIST */
+
+.skill-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid transparent;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.category-btn:hover {
+    color: #AB68FF;
+    border-color: #AB68FF;
+}
+
+.category-btn.active {
+    background: #AB68FF;
+    color: #111111;
+    border-color: #AB68FF;
+}
+
+/* RIGHT SKILLS LIST */
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.skill-tag {
+    border: 1px solid #555555;
+    border-radius: 30px;
+    padding: 15px 22px;
+    font-size: 16px;
+    color: #ffffff;
+    background: #1a1a1a;
+    transition: 0.25s ease;
+}
+
+.skill-tag:hover {
+    border-color: #AB68FF;
+    color: #AB68FF;
+    transform: translateY(-2px);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .skills {
+        padding: 60px 8%;
+    }
+
+    .skills h2 {
+        font-size: 32px;
+    }
+
+    .skills-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .skill-categories {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .category-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .skills-list {
+        gap: 10px;
+    }
+
+    .skill-tag {
+        font-size: 13px;
+        padding: 11px 15px;
+    }
+
+}
+/* MOBILE LAYOUT FIXES */
+
+@media (max-width: 600px) {
+
+    /* PROJECTS */
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .project-card {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .project-card h3 {
+        font-size: 19px;
+    }
+
+    .project-card p {
+        font-size: 15px;
+    }
+
+}
+@media (max-width: 600px) {
+
+    /* SKILLS SECTION */
+
+    .skills-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .skill-categories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        overflow: visible;
+    }
+
+    .category-btn {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 13px;
+        text-align: center;
+        white-space: normal;
+        border: 1px solid #444444;
+    }
+
+    .category-btn.active {
+        background: #AB68FF;
+        color: #111111;
+        border-color: #AB68FF;
+    }
+
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .skill-tag {
+        font-size: 13px;
+        padding: 11px 15px;
+    }
+
+}
