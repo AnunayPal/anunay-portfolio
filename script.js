@@ -346,8 +346,8 @@ if (navMenu) {
         const link = event.target.closest("a");
 
         if (link) {
-    // closeMenu(); 
-}
+            closeMenu();
+        }
     });
 }
 
