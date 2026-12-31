@@ -319,7 +319,6 @@ function openMenu() {
 
     navMenu.classList.add("active");
     menuOverlay.classList.add("active");
-    document.body.classList.add("menu-open");
     menuToggle.setAttribute("aria-expanded", "true");
 }
 
@@ -327,9 +326,7 @@ function closeMenu() {
     if (navMenu) navMenu.classList.remove("active");
     if (menuOverlay) menuOverlay.classList.remove("active");
 
-    document.body.classList.remove("menu-open");
-
-    if (menuToggle) {
+ if (menuToggle) {
         menuToggle.setAttribute("aria-expanded", "false");
     }
 }
