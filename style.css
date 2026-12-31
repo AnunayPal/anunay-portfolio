@@ -4641,10 +4641,10 @@ html {
 /* FINAL MOBILE NAVIGATION STABILITY OVERRIDE */
 
 @media (max-width: 800px) {
-    html {
-        scroll-behavior: auto !important;
-        scroll-padding-top: 84px;
-    }
+ html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 0 !important;
+}
 
     header.navbar {
         position: fixed !important;
