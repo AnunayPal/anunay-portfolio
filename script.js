@@ -307,8 +307,7 @@ window.addEventListener("resize", resizeSphere);
 drawSphere();
 
 
-
-/* MOBILE NAVIGATION — FIXED SCROLL AND AUTO-CLOSE */
+/* MOBILE NAVIGATION AND SINGLE-PASS SECTION SCROLLING */
 
 const menuToggle = document.getElementById("menuToggle");
 const menuClose = document.getElementById("menuClose");
@@ -316,72 +315,37 @@ const navMenu = document.getElementById("navMenu");
 const menuOverlay = document.getElementById("menuOverlay");
 
 function openMenu() {
+    if (!navMenu || !menuOverlay || !menuToggle) return;
+
     navMenu.classList.add("active");
     menuOverlay.classList.add("active");
     document.body.classList.add("menu-open");
-
     menuToggle.setAttribute("aria-expanded", "true");
 }
 
 function closeMenu() {
-    navMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
+    if (navMenu) navMenu.classList.remove("active");
+    if (menuOverlay) menuOverlay.classList.remove("active");
+
     document.body.classList.remove("menu-open");
 
-    menuToggle.setAttribute("aria-expanded", "false");
-}
-
-if (menuToggle && menuClose && navMenu && menuOverlay) {
-
-    menuToggle.addEventListener("click", openMenu);
-
-    menuClose.addEventListener("click", closeMenu);
-
-    menuOverlay.addEventListener("click", closeMenu);
-
-    // Smooth navigation for all navbar links
-
-function smoothScrollTo(targetSection) {
-    const start = window.scrollY;
-    const header = document.querySelector("header");
-    const headerHeight = header ? header.offsetHeight : 0;
-
-    const end =
-        targetSection.getBoundingClientRect().top +
-        window.scrollY -
-        headerHeight;
-
-    const distance = end - start;
-    const duration = 1400;
-    let startTime = null;
-
-    function step(time) {
-        if (!startTime) startTime = time;
-
-        const progress = Math.min(
-            (time - startTime) / duration,
-            1
-        );
-
-        const eased =
-            progress < 0.5
-                ? 4 * progress * progress * progress
-                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-        window.scrollTo(0, start + distance * eased);
-
-        if (progress < 1) {
-            requestAnimationFrame(step);
-        }
+    if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
     }
-
-    requestAnimationFrame(step);
 }
 
-navMenu.querySelectorAll("a").forEach(function(link) {
+if (menuToggle) menuToggle.addEventListener("click", openMenu);
+if (menuClose) menuClose.addEventListener("click", closeMenu);
+if (menuOverlay) menuOverlay.addEventListener("click", closeMenu);
 
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeMenu();
+});
+
+/* One navigation handler for desktop and mobile */
+
+document.querySelectorAll("#navMenu a").forEach(function(link) {
     link.addEventListener("click", function(event) {
-
         const targetId = link.getAttribute("href");
 
         if (!targetId || !targetId.startsWith("#")) {
@@ -391,61 +355,37 @@ navMenu.querySelectorAll("a").forEach(function(link) {
 
         const targetSection = document.querySelector(targetId);
 
-        if (targetSection) {
-            event.preventDefault();
-
+        if (!targetSection) {
             closeMenu();
-
-            history.replaceState(null, "", targetId);
-
-            setTimeout(function() {
-                smoothScrollTo(targetSection);
-            }, 100);
-
-        } else {
-            closeMenu();
+            return;
         }
 
-    });
-
-});
-// Desktop navbar smooth scrolling
-
-document.querySelectorAll("#navMenu a").forEach(function(link) {
-
-    link.addEventListener("click", function(event) {
-
-        if (window.innerWidth <= 900) return;
-
-        const targetId = link.getAttribute("href");
-
-        if (!targetId || !targetId.startsWith("#")) return;
-
-        const targetSection = document.querySelector(targetId);
-
-        if (!targetSection) return;
-
         event.preventDefault();
+        closeMenu();
 
         history.replaceState(null, "", targetId);
 
-        smoothScrollTo(targetSection);
+        const header = document.querySelector("header");
+        const headerHeight = header
+            ? header.getBoundingClientRect().height
+            : 0;
 
+        const targetTop =
+            targetSection.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight -
+            12;
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: reducedMotion ? "auto" : "smooth"
+        });
     });
-
 });
-
-
-    document.addEventListener("keydown", function(event) {
-
-        if (event.key === "Escape") {
-            closeMenu();
-        }
-
-    });
-
-}
-
 
 /* ACTIVE NAVBAR SECTION DETECTION */
 
@@ -464,26 +404,25 @@ const sectionLinks = Array.from(navLinks)
     .filter(Boolean);
 
 function updateActiveNavigation() {
+    if (!sectionLinks.length) return;
+
     const header = document.querySelector("header");
     const headerHeight = header ? header.offsetHeight : 0;
 
-    // Detect the section currently passing below the navbar.
-   const activationLine = Math.max(
-    headerHeight + 30,
-    window.innerHeight * 0.30
-);
+    const activationLine = Math.max(
+        headerHeight + 30,
+        window.innerHeight * 0.30
+    );
 
     let activeItem = sectionLinks[0];
 
     sectionLinks.forEach(item => {
-        const sectionTop = item.section.getBoundingClientRect().top;
-
-        if (sectionTop <= activationLine) {
+        if (
+            item.section.getBoundingClientRect().top <= activationLine
+        ) {
             activeItem = item;
         }
     });
-
-    if (!activeItem) return;
 
     sectionLinks.forEach(item => {
         item.link.classList.toggle(
@@ -510,6 +449,9 @@ window.addEventListener("resize", updateActiveNavigation);
 window.addEventListener("load", updateActiveNavigation);
 
 updateActiveNavigation();
+
+
+
 
 
 /* ========================================
