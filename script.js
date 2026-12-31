@@ -398,7 +398,7 @@ function updateActiveNavigation() {
 
 let navUpdatePending = false;
 
-window.addEventListener("scroll", () => {
+/*window.addEventListener("scroll", () => {
     if (navUpdatePending) return;
 
     navUpdatePending = true;
