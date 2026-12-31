@@ -8,68 +8,952 @@
     <title>Anunay Pal | Product Management Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
-<header class="navbar">
-    <h2>ANUNAY.</h2>
 
-    <nav>
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <span class="logo-a">a</span><span class="logo-p">p</span><span class="logo-dot">.</span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="navMenu">
+        <button class="menu-close"
+                id="menuClose"
+                aria-label="Close navigation menu">
+            ×
+        </button>
+
+        <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#product-lab">Product Lab</a>
+        <a href="#product-teardown">Product Teardown</a>
+        <a href="#prd">PRD</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skillset</a>
         <a href="#contact">Contact</a>
     </nav>
+
 </header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
 
 <main>
 
-    <section class="hero">
-        <p>HELLO, I'M</p>
+   
+<section class="hero" id="home">
 
-        <h1 id="heroHeading">Welcome to My Portfolio</h1>
+<canvas id="wireframeSphere" aria-hidden="true"></canvas>
 
-        <h2>Aspiring Product Manager.</h2>
 
-        <p>
-            Exploring the intersection of technology,
-            business and user experience.
+    <div class="hero-content">
+
+        <p class="hero-label">
+            PRODUCT MANAGEMENT · BUSINESS · TECHNOLOGY
         </p>
 
-        <button id="exploreButton">Explore My Work</button>
-    </section>
+        <h1 id="heroHeading">
+            Hi, I'm Anunay.
+        </h1>
 
-    <section id="about" class="about">
-        <h2>About Me</h2>
+        <h2>
+            I explore problems, understand people and think about better products.
+        </h2>
 
-        <p>
-            MBA graduate interested in product strategy,
-            user research and solving meaningful problems.
+        <p class="hero-description">
+            An MBA graduate in International Business & Marketing,
+            interested in understanding users, identifying opportunities
+            and turning business problems into thoughtful product solutions.
         </p>
-    </section>
 
-    <section id="work" class="projects">
-        <h2>Selected Work</h2>
+        <div class="hero-buttons">
 
-        <div class="project-grid">
+   <button id="exploreButton" onclick="(function(){const target=document.getElementById('product-lab');const start=window.scrollY;const end=target.getBoundingClientRect().top+window.scrollY-90;const distance=end-start;const duration=1400;let startTime=null;function step(time){if(!startTime)startTime=time;const progress=Math.min((time-startTime)/duration,1);const eased=progress<0.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;window.scrollTo(0,start+distance*eased);if(progress<1)requestAnimationFrame(step);}requestAnimationFrame(step);})()">Explore My Work ↗</button>
+    <a
+        href="Anunay_Pal_Resume.pdf"
+        class="secondary-button resume-button"
+        download
+    >
+        Download Resume ↓
+    </a>
 
-            <div class="project-card">
-                <h3>MyZkills Academy</h3>
-                <p>Product discovery and internship opportunities.</p>
+    <a
+        href="https://www.linkedin.com/in/anunaypal/"
+        class="secondary-button linkedin-button"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        LinkedIn ↗
+    </a>
+
+    <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=anunaypal5@gmail.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="secondary-button"
+    >
+        Let's Connect
+    </a>
+
+</div>
+
+<a
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=anunaypal5@gmail.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="secondary-button"
+>
+</a>
+
+        </div>
+
+    </div>
+
+    <div class="thinking-card">
+
+        <p class="card-label">A PRODUCT CHALLENGE</p>
+
+        <h3>How might we help students find trustworthy internship opportunities?</h3>
+
+        <p class="card-description">
+            Explore how I approach a real product problem.
+        </p>
+
+        <div class="thinking-stage">
+            <span id="stageNumber">01 / 04</span>
+
+            <h4 id="stageTitle">Understand the problem</h4>
+
+            <p id="stageDescription">
+                Students often struggle to distinguish genuine internship
+                opportunities from listings with unclear conditions or hidden fees.
+            </p>
+        </div>
+
+        <button id="nextStageButton" class="card-button">
+            Explore my thinking →
+        </button>
+
+    </div>
+
+</section>
+
+   
+<!-- PRODUCT MANAGEMENT MARQUEE -->
+<div class="pm-marquee" aria-label="Product management skills">
+    <div class="pm-marquee-track">
+
+        <div class="pm-marquee-group">
+            <span>PRODUCT STRATEGY</span>
+            <span>USER RESEARCH</span>
+            <span>PRODUCT DISCOVERY</span>
+            <span>PRIORITISATION</span>
+            <span>PRODUCT ANALYTICS</span>
+            <span>USER EXPERIENCE</span>
+            <span>PROBLEM SOLVING</span>
+            <span>DATA-DRIVEN DECISIONS</span>
+        </div>
+
+        <div class="pm-marquee-group" aria-hidden="true">
+            <span>PRODUCT STRATEGY</span>
+            <span>USER RESEARCH</span>
+            <span>PRODUCT DISCOVERY</span>
+            <span>PRIORITISATION</span>
+            <span>PRODUCT ANALYTICS</span>
+            <span>USER EXPERIENCE</span>
+            <span>PROBLEM SOLVING</span>
+            <span>DATA-DRIVEN DECISIONS</span>
+        </div>
+
+    </div>
+</div>
+<!-- END PRODUCT MANAGEMENT MARQUEE -->
+
+<section id="about" class="about">
+
+    <div class="about-content">
+
+        <p class="about-label">01 — A LITTLE ABOUT ME</p>
+
+        <h2>Curious by nature. Product-minded by choice.</h2>
+
+        <div class="about-intro">
+            <p>
+                I'm Anunay Pal, an MBA graduate in International Business
+                & Marketing with a background in Human Resources.
+                I'm interested in the intersection of business, technology
+                and human behaviour — particularly how products identify
+                real problems and turn them into meaningful solutions.
+            </p>
+
+            <p>
+                My journey into Product Management comes from a simple
+                curiosity: why do people use certain products, what makes
+                an experience genuinely useful, and how can it be made better?
+            </p>
+        </div>
+
+<div class="about-columns">
+
+    <div class="about-left">
+
+        <div class="about-block">
+            <h3>How I think about products</h3>
+
+            <p>
+                I believe good products begin with understanding, not
+                assumptions. I enjoy breaking down problems, exploring
+                user needs, analysing opportunities and connecting ideas
+                with practical business outcomes.
+            </p>
+
+            <p>
+                From working on product discovery at MyZkills Academy
+                to exploring product psychology through my newsletter,
+                The Product Playground, I'm continuously developing
+                the ability to think critically, ask better questions
+                and make informed product decisions.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="about-right">
+
+        <div class="about-block">
+            <h3>What drives my curiosity</h3>
+
+            <div class="interest-tags">
+                <span>Product Strategy</span>
+                <span>User Research</span>
+                <span>Product Psychology</span>
+                <span>Business Analytics</span>
+                <span>Technology & Innovation</span>
+                <span>Problem Solving</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="about-fullwidth">
+
+    <h3>Beyond the professional side</h3>
+
+    <p>
+        I'm someone who enjoys learning, experimenting with new
+        ideas and looking at everyday experiences from different
+        perspectives. Whether it's analysing an app, exploring
+        emerging technology or understanding what makes people
+        tick, I find inspiration in asking questions and
+        discovering better ways of doing things.
+    </p>
+
+</div>
+ <p class="about-signoff">Think. Question. Build. Repeat.</p>
+
+        <div class="about-buttons">
+
+            <a
+                href="https://www.linkedin.com/in/anunaypal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="about-linkedin"
+            >
+                Connect on LinkedIn ↗
+            </a>
+
+            <a
+                href="Anunay_Pal_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="about-resume"
+            >
+                Preview My Resume ↗
+            </a>
+
+        </div>
+  
+
+</div>
+    
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE SECTION START -->
+
+<section id="experience" class="experience-section">
+
+    <div class="experience-container">
+
+        <!-- Section Heading -->
+        <div class="experience-heading">
+            <span class="section-label">02 — THE JOURNEY SO FAR</span>
+            <h2>Experience & Growth</h2>
+            <p>
+                Every experience has shaped how I understand people,
+                approach problems and think about products.
+            </p>
+        </div>
+
+        <!-- Timeline and Details -->
+        <div class="experience-layout">
+
+            <!-- LEFT: EXPERIENCE TIMELINE -->
+            <div class="experience-timeline">
+
+                <button class="experience-tab active"
+                        data-experience="myzkills">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="timeline-info">
+                        <strong>MyZkills Academy LLP</strong>
+                        <small>Product Management Intern</small>
+                        <small>December 2026 – Present</small>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+
+
+                <button class="experience-tab"
+                        data-experience="kollegeapply">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="timeline-info">
+                        <strong>KollegeApply</strong>
+                        <small>Business Development Executive Intern</small>
+                        <small>June 2025 – August 2025</small>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+
+
+                <button class="experience-tab"
+                        data-experience="ecell">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="timeline-info">
+                        <strong>Entrepreneurship Cell, GNDU</strong>
+                        <small>Student Ambassador & Program Lead</small>
+                        <small>July 2024 – May 2026</small>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+
+
+                <button class="experience-tab"
+                        data-experience="younity">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="timeline-info">
+                        <strong>Younity.in</strong>
+                        <small>Brand Associate</small>
+                        <small>January 2022 – February 2022</small>
+                    </span>
+
+                    <span class="timeline-arrow">↗</span>
+                </button>
+
             </div>
 
-            <div class="project-card">
-                <h3>Product Analysis</h3>
-                <p>Research, product teardowns and improvements.</p>
-            </div>
 
-            <div class="project-card">
-                <h3>Product Playground</h3>
-                <p>Exploring product thinking and psychology.</p>
+            <!-- RIGHT: EXPERIENCE DETAILS -->
+            <div class="experience-details" id="experienceDetails">
+
+                <div class="experience-content">
+
+                    <span class="experience-period">
+                        DECEMBER 2026 — PRESENT
+                    </span>
+
+                    <h3>Product Management Intern</h3>
+
+                    <h4>MyZkills Academy LLP</h4>
+
+                    <p class="experience-description">
+                        Working on product requirements for a
+                        career-development platform connecting learners,
+                        employers, mentors, instructors and educational
+                        institutions.
+                    </p>
+
+                    <h5>Key Contributions</h5>
+
+                    <ul>
+                        <li>
+                            Created 10 user personas and mapped user
+                            journeys to identify user needs, pain points
+                            and product dependencies.
+                        </li>
+
+                        <li>
+                            Developed a master Product Requirements
+                            Document defining product vision, problem
+                            statements, MVP scope and functional
+                            requirements.
+                        </li>
+
+                        <li>
+                            Translated product requirements into user
+                            stories, acceptance criteria and
+                            role-based dashboard specifications.
+                        </li>
+
+                        <li>
+                            Defined internship-listing requirements
+                            covering eligibility, compensation
+                            transparency, mandatory fees, employer
+                            verification and review workflows.
+                        </li>
+
+                        <li>
+                            Developed a phased, automation-first
+                            product roadmap prioritising user impact,
+                            effort and product dependencies.
+                        </li>
+                    </ul>
+
+                    <div class="experience-tags">
+                        <span>Product Discovery</span>
+                        <span>PRD</span>
+                        <span>User Personas</span>
+                        <span>Product Roadmapping</span>
+                        <span>MVP Scoping</span>
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
-    </section>
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUCT LAB SECTION -->
+<section id="product-lab" class="product-lab">
+
+    <div class="product-lab-header">
+        <span class="section-label">04 — THINKING THROUGH PROBLEMS</span>
+
+        <h2>The Product Lab</h2>
+
+        <p>
+            A space where I turn curiosity into questions,
+            questions into insights, and insights into product solutions.
+        </p>
+    </div>
+
+    <div class="product-lab-grid">
+
+        <!-- PROJECT 01 -->
+        <article class="product-lab-card">
+
+            <span class="lab-category">01 / PRODUCT DISCOVERY</span>
+
+            <h3>Trustworthy Internship Discovery</h3>
+
+            <span class="lab-context">MYZKILLS ACADEMY</span>
+
+            <div class="lab-detail">
+                <h4>THE PROBLEM</h4>
+                <p>
+                    Students struggle to distinguish legitimate
+                    internship opportunities from misleading listings,
+                    especially when fees and compensation are not
+                    clearly disclosed.
+                </p>
+            </div>
+
+            <div class="lab-detail">
+                <h4>WHAT I'M MEASURING</h4>
+                <p>
+                    Verified listing rate, application completion rate,
+                    misleading listing reports and student trust.
+                </p>
+            </div>
+
+           
+<div class="lab-coming-soon">
+    <span class="coming-soon-dot"></span>
+    <span>Coming Soon</span>
+</div>
+
+        </article>
+
+
+        <!-- PROJECT 02 -->
+        <article class="product-lab-card">
+
+            <span class="lab-category">02 / PRODUCT STRATEGY</span>
+
+            <h3>Rethinking Professional Networking</h3>
+
+            <span class="lab-context">INDEPENDENT EXPLORATION</span>
+
+            <div class="lab-detail">
+                <h4>THE PROBLEM</h4>
+                <p>
+                    Paid feature restrictions can create friction
+                    for users trying to build professional connections
+                    and access networking opportunities.
+                </p>
+            </div>
+
+            <div class="lab-detail">
+                <h4>WHAT I'M MEASURING</h4>
+                <p>
+                    Connection conversion, networking engagement,
+                    free-to-paid friction and user satisfaction.
+                </p>
+            </div>
+
+            <a href="linkedin-case-study.html" class="lab-cta">
+                Open case study <span>↗</span>
+            </a>
+
+        </article>
+
+
+    
+    </div>
+
+</section>
+
+<!-- PRODUCT TEARDOWNS SECTION -->
+<section id="product-teardown" class="teardowns">
+
+    <div class="teardowns-header">
+        <span class="section-label">04 — PRODUCT THINKING IN ACTION</span>
+        <h2>Product Teardowns</h2>
+        <p>
+            Looking beyond the interface to understand the problems,
+            decisions and experiences that shape great products.
+        </p>
+    </div>
+
+    <div class="teardown-list">
+
+        <!-- SPOTIFY -->
+        <a href="spotify.html" class="teardown-card">
+            <div class="teardown-card-top">
+                <span class="teardown-number">01 / PRODUCT TEARDOWN</span>
+                <span class="teardown-arrow">↗</span>
+            </div>
+
+            <h3>Spotify</h3>
+            <p class="teardown-description">
+                Exploring how personalisation, user behaviour and
+                music discovery shape the Spotify experience.
+            </p>
+
+            <div class="teardown-meta">
+                <div>
+                    <span class="meta-label">SKILLS</span>
+                    <div class="teardown-tags">
+                        <span>Product Discovery</span>
+                        <span>User Experience</span>
+                        <span>Product Metrics</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="meta-label">TOOLS & FRAMEWORKS</span>
+                    <div class="teardown-tags">
+                        <span>Figma</span>
+                        <span>Notion</span>
+                        <span>RICE</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="teardown-link">Explore teardown ↗</span>
+        </a>
+
+        <!-- PRACTO -->
+        <a href="practo.html" class="teardown-card">
+            <div class="teardown-card-top">
+                <span class="teardown-number">02 / PRODUCT TEARDOWN</span>
+                <span class="teardown-arrow">↗</span>
+            </div>
+
+            <h3>Practo</h3>
+            <p class="teardown-description">
+                Analysing how users discover healthcare providers,
+                evaluate options and book appointments digitally.
+            </p>
+
+            <div class="teardown-meta">
+                <div>
+                    <span class="meta-label">SKILLS</span>
+                    <div class="teardown-tags">
+                        <span>User Journey Mapping</span>
+                        <span>Problem Analysis</span>
+                        <span>Product Strategy</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="meta-label">TOOLS & FRAMEWORKS</span>
+                    <div class="teardown-tags">
+                        <span>Figma</span>
+                        <span>Notion</span>
+                        <span>MoSCoW</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="teardown-link">Explore teardown ↗</span>
+        </a>
+
+        <!-- SPRINKLR -->
+        <a href="sprinklr.html" class="teardown-card">
+            <div class="teardown-card-top">
+                <span class="teardown-number">03 / PRODUCT TEARDOWN</span>
+                <span class="teardown-arrow">↗</span>
+            </div>
+
+            <h3>Sprinklr</h3>
+            <p class="teardown-description">
+                Understanding how businesses manage customer
+                conversations, social channels and customer experiences.
+            </p>
+
+            <div class="teardown-meta">
+                <div>
+                    <span class="meta-label">SKILLS</span>
+                    <div class="teardown-tags">
+                        <span>Competitive Analysis</span>
+                        <span>Product Research</span>
+                        <span>Business Analysis</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="meta-label">TOOLS & FRAMEWORKS</span>
+                    <div class="teardown-tags">
+                        <span>Notion</span>
+                        <span>SWOT</span>
+                        <span>RICE</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="teardown-link">Explore teardown ↗</span>
+        </a>
+
+        <!-- HOUSING.COM -->
+        <a href="housing.html" class="teardown-card">
+            <div class="teardown-card-top">
+                <span class="teardown-number">04 / PRODUCT TEARDOWN</span>
+                <span class="teardown-arrow">↗</span>
+            </div>
+
+            <h3>Housing.com</h3>
+            <p class="teardown-description">
+                Exploring property discovery, listing reliability
+                and the challenges users face while finding a home.
+            </p>
+
+            <div class="teardown-meta">
+                <div>
+                    <span class="meta-label">SKILLS</span>
+                    <div class="teardown-tags">
+                        <span>User Research</span>
+                        <span>Problem Solving</span>
+                        <span>MVP Prioritisation</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="meta-label">TOOLS & FRAMEWORKS</span>
+                    <div class="teardown-tags">
+                        <span>Figma</span>
+                        <span>Notion</span>
+                        <span>RICE</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="teardown-link">Explore teardown ↗</span>
+        </a>
+
+    </div>
+</section>
+<!-- END PRODUCT TEARDOWNS SECTION -->
+
+<!-- PRD SECTION -->
+<section id="prd" class="prd-section">
+
+    <div class="prd-header">
+        <span class="prd-label">05 — PRODUCT DOCUMENTATION</span>
+        <h2>Product Requirements</h2>
+        <p>
+            Four independent product explorations, translated into structured requirements,
+            user experiences and measurable product outcomes.
+        </p>
+    </div>
+
+    <div class="prd-carousel">
+        <button class="prd-arrow prd-prev" id="prdPrev" aria-label="Previous PRDs">&#8592;</button>
+
+        <div class="prd-viewport" id="prdViewport">
+            <div class="prd-track" id="prdTrack">
+
+                <!-- SPOTIFY: PERSONALISATION & DISCOVERY -->
+                <article class="prd-card prd-card-spotify">
+                    <div class="prd-card-top">
+                        <span>01 / PERSONALISATION & DISCOVERY</span>
+                        <span>↗</span>
+                    </div>
+                    <div class="prd-card-content">
+                        <div>
+                            <span class="prd-domain">MUSIC STREAMING · FEATURE PRD</span>
+                            <h3>Spotify</h3>
+                            <p><strong>Intent-Based Music Discovery</strong></p>
+                            <p>Help listeners move beyond passive recommendations by discovering music that fits what they want to feel or do in the moment.</p>
+                        </div>
+                        <div class="prd-features">
+                            <span class="prd-feature-label">PRODUCT REQUIREMENTS</span>
+                            <ul>
+                                <li>Listening-intent selection</li>
+                                <li>Personalised discovery paths</li>
+                                <li>Recommendation feedback loop</li>
+                                <li>Category switching and controls</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prd-card-bottom">
+                        <span class="prd-status">PROPOSED · V1.0</span>
+                        <a href="https://app.notion.com/p/4323444b86d4803388c4e59e40d96371" class="prd-link" target="_blank" rel="noopener noreferrer">Explore PRD ↗</a>
+                    </div>
+                </article>
+
+                <!-- PRACTO: POST-CONSULTATION CARE -->
+                <article class="prd-card prd-card-practo">
+                    <div class="prd-card-top">
+                        <span>02 / HEALTHCARE EXPERIENCE</span>
+                        <span>↗</span>
+                    </div>
+                    <div class="prd-card-content">
+                        <div>
+                            <span class="prd-domain">DIGITAL HEALTHCARE · EXPERIENCE PRD</span>
+                            <h3>Practo</h3>
+                            <p><strong>Guided Recovery Experience</strong></p>
+                            <p>Make the post-consultation journey easier to follow by bringing recovery guidance, reminders and follow-up support into one patient experience.</p>
+                        </div>
+                        <div class="prd-features">
+                            <span class="prd-feature-label">PRODUCT REQUIREMENTS</span>
+                            <ul>
+                                <li>Post-consultation dashboard</li>
+                                <li>Guided recovery checklist</li>
+                                <li>Smart reminder system</li>
+                                <li>Patient progress check-ins</li>
+                                <li>Follow-up assistance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prd-card-bottom">
+                        <span class="prd-status">PROPOSED · V1.0</span>
+                        <a href="https://app.notion.com/p/4323444b86d480b6a7f5c4b7a4f2647b" class="prd-link" target="_blank" rel="noopener noreferrer">Explore PRD ↗</a>
+                    </div>
+                </article>
+
+                <!-- SPRINKLR: ENTERPRISE AI RISK INTELLIGENCE -->
+                <article class="prd-card prd-card-sprinklr">
+                    <div class="prd-card-top">
+                        <span>03 / ENTERPRISE AI & RISK INTELLIGENCE</span>
+                        <span>↗</span>
+                    </div>
+                    <div class="prd-card-content">
+                        <div>
+                            <span class="prd-domain">ENTERPRISE SAAS · AI PRODUCT PRD</span>
+                            <h3>Sprinklr</h3>
+                            <p><strong>Sentinel AI</strong></p>
+                            <p>Turn fragmented customer signals into explainable risk intelligence, helping enterprise teams investigate emerging issues and coordinate preventive action.</p>
+                        </div>
+                        <div class="prd-features">
+                            <span class="prd-feature-label">PRODUCT REQUIREMENTS</span>
+                            <ul>
+                                <li>Unified customer signal intelligence</li>
+                                <li>Early risk detection and prioritisation</li>
+                                <li>AI-assisted root-cause hypotheses</li>
+                                <li>Predictive impact assessment</li>
+                                <li>Human-approved action workflows</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prd-card-bottom">
+                        <span class="prd-status">PROPOSED · CONCEPT PRD</span>
+                        <a href="https://app.notion.com/p/4323444b86d48007bedfcf26e57204a9" class="prd-link" target="_blank" rel="noopener noreferrer">Explore PRD ↗</a>
+                    </div>
+                </article>
+
+                <!-- HOUSING.COM: LISTING RELIABILITY -->
+                <article class="prd-card prd-card-housing">
+                    <div class="prd-card-top">
+                        <span>04 / MARKETPLACE TRUST & RELIABILITY</span>
+                        <span>↗</span>
+                    </div>
+                    <div class="prd-card-content">
+                        <div>
+                            <span class="prd-domain">REAL ESTATE MARKETPLACE · FEATURE PRD</span>
+                            <h3>Housing.com</h3>
+                            <p><strong>Housing FreshCheck</strong></p>
+                            <p>Improve property discovery reliability by keeping listing availability current and making stale or unavailable listings easier to identify.</p>
+                        </div>
+                        <div class="prd-features">
+                            <span class="prd-feature-label">PRODUCT REQUIREMENTS</span>
+                            <ul>
+                                <li>Availability confirmation workflow</li>
+                                <li>Last-confirmed freshness timestamp</li>
+                                <li>Automated owner reminders</li>
+                                <li>User reporting and admin review</li>
+                                <li>Listing lifecycle management</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="prd-card-bottom">
+                        <span class="prd-status">DRAFT / PROPOSED · V1.0</span>
+                        <a href="https://app.notion.com/p/4353444b86d4802bad45ecfc1b871f81" class="prd-link" target="_blank" rel="noopener noreferrer">Explore PRD ↗</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <button class="prd-arrow prd-next" id="prdNext" aria-label="Next PRDs">&#8594;</button>
+    </div>
+
+    <div class="prd-pagination">
+        <span id="prdPageNumber">01–02 / 04</span>
+        <div class="prd-progress"><div id="prdProgressBar"></div></div>
+    </div>
+
+    <p class="prd-disclaimer">Independent product explorations. Proposed features and requirements are not official company roadmaps or claims of implementation.</p>
+</section>
+<!-- END PRD SECTION -->
+
+ 
+<!-- PROJECTS SECTION -->
+<section class="projects-section" id="projects">
+    <div class="projects-container">
+
+        <div class="projects-header">
+            <span class="section-eyebrow">04 — WHAT I'VE BUILT</span>
+            <h2>Projects<span>.</span></h2>
+            <p>
+                Turning ideas into practical solutions through
+                product thinking, experimentation and building.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- PROJECT 01 -->
+            <article class="project-card">
+                <div class="project-card-top">
+                    <span class="project-number">01 / 02</span>
+                    <span class="project-type">WEB APPLICATION</span>
+                </div>
+
+                <div class="project-content">
+                    <h3>Job Description Gap Analyzer</h3>
+
+                    <p>
+                        A career-focused tool that analyses job
+                        descriptions against candidate skills,
+                        identifies skill gaps and helps users
+                        understand areas for improvement.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Skill Matching</span>
+                        <span>Gap Analysis</span>
+                        <span>Career Tech</span>
+                    </div>
+                </div>
+
+                <div class="project-card-bottom">
+                    <span>PROJECT 01</span>
+                    <a href="https://github.com/AnunayPal/skillmatch"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore Code <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article class="project-card">
+                <div class="project-card-top">
+                    <span class="project-number">02 / 02</span>
+                    <span class="project-type">WEB APPLICATION</span>
+                </div>
+
+                <div class="project-content">
+                    <h3>Learning Path Builder</h3>
+
+                    <p>
+                        A learning progress platform that helps
+                        users organise skill-development goals,
+                        follow structured learning paths and
+                        track their learning progress.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Learning Roadmaps</span>
+                        <span>Skill Development</span>
+                        <span>Progress Tracking</span>
+                    </div>
+                </div>
+
+                <div class="project-card-bottom">
+                    <span>PROJECT 02</span>
+                    <a href="https://github.com/AnunayPal/learnpath-learning-tracker"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore Code <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+        
+
+        
+
+
+
+
 <section id="skills" class="skills">
 
     <h2>Skills & Tools</h2>
@@ -116,10 +1000,100 @@
 
 </section>
 
-    <section id="contact" class="contact">
-        <h2>Let's Connect</h2>
-        <p>Let's talk about products, ideas and opportunities.</p>
-    </section>
+    
+<section id="contact" class="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-heading">
+            <span class="contact-label">07 — LET'S CONNECT</span>
+
+            <h2>
+                Have an idea?
+                <span>Let's make something meaningful.</span>
+            </h2>
+
+            <p>
+                I'm always open to conversations about product
+                management, technology, innovative ideas and
+                opportunities.
+            </p>
+        </div>
+
+        <div class="contact-card">
+
+            <div class="contact-card-content">
+
+                <span class="contact-small-label">
+                    HAVE SOMETHING IN MIND?
+                </span>
+
+                <h3>Let's start a conversation.</h3>
+
+                <p>
+                    Whether you're hiring, building something
+                    interesting or simply want to exchange ideas,
+                    I'd love to hear from you.
+                </p>
+
+                
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=anunaypal5@gmail.com"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="contact-email">
+    anunaypal5@gmail.com ↗
+</a>
+
+<div class="contact-actions">
+
+    <a href="https://www.linkedin.com/in/anunaypal/"
+   class="contact-button contact-primary"
+   target="_blank"
+   rel="noopener noreferrer">
+    LinkedIn ↗
+</a>
+
+   <a href="https://github.com/AnunayPal"
+   class="contact-button contact-primary"
+   target="_blank"
+   rel="noopener noreferrer">
+    GitHub ↗
+</a>
+    <a href="Anunay_Pal_Resume.pdf"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="contact-button contact-secondary">
+        Download Resume ↓
+    </a>
+
+</div>
+
+
+            </div>
+
+           
+<div class="contact-decoration">
+
+    <a href="#home" class="contact-logo">
+        <span class="contact-logo-a">a</span><span class="contact-logo-p">p</span><span class="contact-logo-dot">.</span>
+    </a>
+
+    <div class="contact-orbit"></div>
+
+</div>
+
+
+        </div>
+
+        <div class="contact-bottom">
+            <span>THINK. QUESTION. BUILD. REPEAT.</span>
+            <span>Based in India · Open to opportunities</span>
+        </div>
+
+    </div>
+
+</section>
+
 
 </main>
 
