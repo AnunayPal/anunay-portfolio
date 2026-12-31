@@ -379,19 +379,6 @@ if (navMenu) {
     });
 }
 
-
-/* NATIVE NAVIGATION — NO MANUAL SCROLL CALCULATIONS */
-
-if (navMenu) {
-    navMenu.addEventListener("click", function(event) {
-        const link = event.target.closest("a");
-
-        if (link) {
-            closeMenu();
-        }
-    });
-}
-
 /* ACTIVE NAVBAR SECTION DETECTION */
 
 const navLinks = document.querySelectorAll("#navMenu a");
