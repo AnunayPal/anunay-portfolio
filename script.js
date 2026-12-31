@@ -343,39 +343,15 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeMenu();
 });
 
-// CONTROLLED MOBILE NAVIGATION
-
 if (navMenu) {
     navMenu.addEventListener("click", function(event) {
         const link = event.target.closest("a");
-
         if (!link) return;
 
         const href = link.getAttribute("href");
-
         if (!href || !href.startsWith("#")) return;
 
-        const target = document.querySelector(href);
-
-        if (!target) return;
-
-        // Prevent immediate browser anchor navigation
-        event.preventDefault();
-
-        // Close the menu first
         closeMenu();
-
-        // Scroll only after the menu transition finishes
-        setTimeout(function() {
-            target.scrollIntoView({
-                behavior: "auto",
-                block: "start"
-            });
-
-            // Update the URL without triggering another scroll
-            history.pushState(null, "", href);
-
-        }, 400);
     });
 }
 
