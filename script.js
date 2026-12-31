@@ -342,52 +342,17 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeMenu();
 });
 
-/* One navigation handler for desktop and mobile */
+/* NATIVE NAVIGATION — NO MANUAL SCROLL CALCULATIONS */
 
-document.querySelectorAll("#navMenu a").forEach(function(link) {
-    link.addEventListener("click", function(event) {
-        const targetId = link.getAttribute("href");
+if (navMenu) {
+    navMenu.addEventListener("click", function(event) {
+        const link = event.target.closest("a");
 
-        if (!targetId || !targetId.startsWith("#")) {
+        if (link) {
             closeMenu();
-            return;
         }
-
-        const targetSection = document.querySelector(targetId);
-
-        if (!targetSection) {
-            closeMenu();
-            return;
-        }
-
-        event.preventDefault();
-        closeMenu();
-
-        history.replaceState(null, "", targetId);
-
-        const header = document.querySelector("header");
-        const headerHeight = header
-            ? header.getBoundingClientRect().height
-            : 0;
-
-        const targetTop =
-            targetSection.getBoundingClientRect().top +
-            window.scrollY -
-            headerHeight -
-            12;
-
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-      const isMobile = window.matchMedia("(max-width: 800px)").matches;
-
-window.scrollTo({
-    top: Math.max(0, targetTop),
-    behavior: (isMobile || reducedMotion) ? "auto" : "smooth"
-});
     });
-});
+}
 
 /* ACTIVE NAVBAR SECTION DETECTION */
 
