@@ -4637,3 +4637,41 @@ html {
     .prd-status { max-width: 52%; line-height: 1.5; }
     .prd-disclaimer { margin: 18px 0 0; }
 }
+
+/* FINAL MOBILE NAVIGATION STABILITY OVERRIDE */
+
+@media (max-width: 800px) {
+    html {
+        scroll-behavior: auto !important;
+        scroll-padding-top: 84px;
+    }
+
+    header.navbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        transform: none !important;
+        transition: none !important;
+        z-index: 1005 !important;
+    }
+
+    body {
+        padding-top: 72px !important;
+    }
+
+    body.menu-open {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+    #navMenu {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overscroll-behavior: contain;
+    }
+}
