@@ -304,7 +304,7 @@ const radius = (
 
 resizeSphere();
 window.addEventListener("resize", resizeSphere);
-drawSphere();
+//drawSphere();
 
 
 /* MOBILE NAVIGATION AND SINGLE-PASS SECTION SCROLLING */
