@@ -314,11 +314,13 @@ const menuClose = document.getElementById("menuClose");
 const navMenu = document.getElementById("navMenu");
 const menuOverlay = document.getElementById("menuOverlay");
 
+
 function openMenu() {
     if (!navMenu || !menuOverlay || !menuToggle) return;
 
     navMenu.classList.add("active");
     menuOverlay.classList.add("active");
+    document.body.classList.add("menu-open");
     menuToggle.setAttribute("aria-expanded", "true");
 }
 
@@ -326,7 +328,9 @@ function closeMenu() {
     if (navMenu) navMenu.classList.remove("active");
     if (menuOverlay) menuOverlay.classList.remove("active");
 
- if (menuToggle) {
+    document.body.classList.remove("menu-open");
+
+    if (menuToggle) {
         menuToggle.setAttribute("aria-expanded", "false");
     }
 }
@@ -338,6 +342,43 @@ if (menuOverlay) menuOverlay.addEventListener("click", closeMenu);
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeMenu();
 });
+
+// CONTROLLED MOBILE NAVIGATION
+
+if (navMenu) {
+    navMenu.addEventListener("click", function(event) {
+        const link = event.target.closest("a");
+
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+
+        if (!href || !href.startsWith("#")) return;
+
+        const target = document.querySelector(href);
+
+        if (!target) return;
+
+        // Prevent immediate browser anchor navigation
+        event.preventDefault();
+
+        // Close the menu first
+        closeMenu();
+
+        // Scroll only after the menu transition finishes
+        setTimeout(function() {
+            target.scrollIntoView({
+                behavior: "auto",
+                block: "start"
+            });
+
+            // Update the URL without triggering another scroll
+            history.pushState(null, "", href);
+
+        }, 400);
+    });
+}
+
 
 /* NATIVE NAVIGATION — NO MANUAL SCROLL CALCULATIONS */
 
