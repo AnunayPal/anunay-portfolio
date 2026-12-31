@@ -380,10 +380,12 @@ document.querySelectorAll("#navMenu a").forEach(function(link) {
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
-        window.scrollTo({
-            top: Math.max(0, targetTop),
-            behavior: reducedMotion ? "auto" : "smooth"
-        });
+      const isMobile = window.matchMedia("(max-width: 800px)").matches;
+
+window.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior: (isMobile || reducedMotion) ? "auto" : "smooth"
+});
     });
 });
 
